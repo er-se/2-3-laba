@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "PSKfvZd+Qro=",
+  "dgSpecHash": "3WNNsBFdOI0=",
   "success": true,
   "projectFilePath": "C:\\Users\\LENOVO\\source\\repos\\MovieApi\\MovieApi\\MovieApi.csproj",
   "expectedPackageFiles": [
@@ -48,7 +48,7 @@
     {
       "code": "NU1900",
       "level": "Warning",
-      "message": "Произошла ошибка при получении данных уязвимости пакета: Не удалось загрузить индекс службы для источника https://api.nuget.org/v3/index.json.",
+      "message": "Произошла ошибка при получении данных уязвимости пакета: Не удалось загрузить индекс службы для источника https://api.nuget.org/v3/index.json.\r\n  Произошла ошибка при отправке запроса.\r\n  Базовое соединение закрыто: Непредвиденная ошибка при передаче.\r\n  Аутентификация не пройдена из-за закрытия транспортного потока удаленной стороной.",
       "projectPath": "C:\\Users\\LENOVO\\source\\repos\\MovieApi\\MovieApi\\MovieApi.csproj",
       "warningLevel": 1,
       "filePath": "C:\\Users\\LENOVO\\source\\repos\\MovieApi\\MovieApi\\MovieApi.csproj",

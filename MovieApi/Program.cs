@@ -3,18 +3,28 @@ using MovieApi.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Подключение к базе данных SQLite
+
 builder.Services.AddDbContext<MovieContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Добавляем сервисы
+
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngular", policy =>
+    {
+        policy.WithOrigins("http://localhost:4200")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
 var app = builder.Build();
 
-// Настройка конвейера
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -22,6 +32,10 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+
+app.UseCors("AllowAngular");
+
 app.UseAuthorization();
 app.MapControllers();
 
