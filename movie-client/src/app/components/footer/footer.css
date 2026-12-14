@@ -1,0 +1,9 @@
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #1a1726; /* Темный фон подвала */
+  color: #888;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-color);
+  width: 100%;
+}

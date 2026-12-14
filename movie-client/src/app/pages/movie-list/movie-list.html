@@ -1,0 +1,31 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Популярные фильмы</h1>
+    <p>Смотрите, что сейчас в тренде</p>
+  </div>
+
+  <div style="text-align: right; margin-bottom: 20px;" *ngIf="authService.getCurrentUser()">
+    <a routerLink="/add-movie" class="btn-primary">+ Добавить фильм</a>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Поиск фильма..." [(ngModel)]="searchTerm">
+  </div>
+
+  <div *ngIf="filteredMovies.length === 0" class="empty-state">
+    <p>Фильмов пока нет или ничего не найдено.</p>
+  </div>
+
+  <div class="movie-grid" *ngIf="filteredMovies.length > 0">
+    <div class="movie-card" *ngFor="let movie of filteredMovies">
+      <div class="card-image">
+        <span class="price">{{ movie.price | number:'1.0-0' }} ₽</span>
+      </div>
+      <div class="card-content">
+        <h3>{{ movie.title }}</h3>
+        <p class="genre">Год: {{ movie.year }} | {{ genres[movie.genreId] || 'Жанр' }}</p>
+        <button class="btn-primary" style="width: 100%; margin-top: 10px;">Подробнее</button>
+      </div>
+    </div>
+  </div>
+</div>

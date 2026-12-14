@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\app",
+    "\\src\\app\\components",
+    "\\src\\app\\components\\header",
+    "\\src\\app\\pages",
+    "\\src\\app\\pages\\add-movie",
+    "\\src\\app\\pages\\login",
+    "\\src\\app\\pages\\movie-list",
+    "\\src\\app\\services"
+  ],
+  "SelectedNode": "\\src\\app\\pages\\login\\login.ts",
+  "PreviewInSolutionExplorer": false
+}

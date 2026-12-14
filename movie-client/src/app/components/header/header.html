@@ -1,0 +1,15 @@
+<header class="header">
+  <div class="logo">
+    <span class="logo-text">MovieGram</span>
+  </div>
+  <nav class="nav">
+    <a routerLink="/" class="nav-link">Главная</a>
+    <ng-container *ngIf="authService.getCurrentUser(); else notLogged">
+      <span class="user-email">{{ authService.getCurrentUser()?.email }}</span>
+      <button class="btn-secondary" (click)="logout()">Выйти</button>
+    </ng-container>
+    <ng-template #notLogged>
+      <a routerLink="/login" class="btn-primary">Войти</a>
+    </ng-template>
+  </nav>
+</header>
