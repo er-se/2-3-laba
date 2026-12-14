@@ -7,6 +7,9 @@ import { MovieService } from '../../services/movie';
 import { AuthService } from '../../services/auth';
 import { Movie } from '../../movie.model';
 
+type SortField = 'title' | 'year' | 'price' | 'genre';
+type ViewMode = 'cards' | 'table';
+
 @Component({
   selector: 'app-movie-list',
   imports: [CommonModule, FormsModule, RouterLink],
@@ -18,6 +21,10 @@ export class MovieList implements OnInit {
   genres: { [key: number]: string } = {};
   loading = true;
   searchTerm: string = '';
+
+  viewMode: ViewMode = 'cards';
+  sortField: SortField = 'title';
+  sortDirection: 'asc' | 'desc' = 'asc';
 
   constructor(
     private movieService: MovieService,
@@ -63,11 +70,56 @@ export class MovieList implements OnInit {
   }
 
   get filteredMovies(): Movie[] {
-    if (!this.searchTerm) {
-      return this.movies;
+    let result = this.movies;
+
+    if (this.searchTerm) {
+      result = result.filter(movie =>
+        movie.title.toLowerCase().includes(this.searchTerm.toLowerCase())
+      );
     }
-    return this.movies.filter(movie =>
-      movie.title.toLowerCase().includes(this.searchTerm.toLowerCase())
-    );
+
+    const field = this.sortField;
+    const dir = this.sortDirection === 'asc' ? 1 : -1;
+
+    return [...result].sort((a, b) => {
+      let valA: any;
+      let valB: any;
+
+      if (field === 'title') {
+        valA = a.title.toLowerCase();
+        valB = b.title.toLowerCase();
+      } else if (field === 'year') {
+        valA = a.year;
+        valB = b.year;
+      } else if (field === 'price') {
+        valA = a.price;
+        valB = b.price;
+      } else {
+        valA = (this.genres[a.genreId] || '').toLowerCase();
+        valB = (this.genres[b.genreId] || '').toLowerCase();
+      }
+
+      if (valA < valB) return -1 * dir;
+      if (valA > valB) return 1 * dir;
+      return 0;
+    });
+  }
+
+  sortBy(field: SortField): void {
+    if (this.sortField === field) {
+      this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+    } else {
+      this.sortField = field;
+      this.sortDirection = 'asc';
+    }
+  }
+
+  getSortIcon(field: SortField): string {
+    if (this.sortField !== field) return '↕';
+    return this.sortDirection === 'asc' ? '↑' : '↓';
+  }
+
+  setViewMode(mode: ViewMode): void {
+    this.viewMode = mode;
   }
 }

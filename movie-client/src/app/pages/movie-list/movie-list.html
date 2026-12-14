@@ -4,28 +4,89 @@
     <p>Смотрите, что сейчас в тренде</p>
   </div>
 
-  <div style="text-align: right; margin-bottom: 20px;" *ngIf="authService.getCurrentUser()">
-    <a routerLink="/add-movie" class="btn-primary">+ Добавить фильм</a>
-  </div>
+  <div class="toolbar">
+    <div class="search-bar">
+      <input type="text" placeholder="Поиск фильма..." [(ngModel)]="searchTerm">
+    </div>
 
-  <div class="search-bar">
-    <input type="text" placeholder="Поиск фильма..." [(ngModel)]="searchTerm">
+    <div class="view-toggle">
+      <button class="toggle-btn"
+              [class.active]="viewMode === 'cards'"
+              (click)="setViewMode('cards')">
+        Карточки
+      </button>
+      <button class="toggle-btn"
+              [class.active]="viewMode === 'table'"
+              (click)="setViewMode('table')">
+        Таблица
+      </button>
+    </div>
+
+    <a *ngIf="authService.getCurrentUser()" routerLink="/add-movie" class="btn-primary">
+      + Добавить фильм
+    </a>
   </div>
 
   <div *ngIf="filteredMovies.length === 0" class="empty-state">
     <p>Фильмов пока нет или ничего не найдено.</p>
   </div>
 
-  <div class="movie-grid" *ngIf="filteredMovies.length > 0">
-    <div class="movie-card" *ngFor="let movie of filteredMovies">
-      <div class="card-image">
-        <span class="price">{{ movie.price | number:'1.0-0' }} ₽</span>
-      </div>
-      <div class="card-content">
-        <h3>{{ movie.title }}</h3>
-        <p class="genre">Год: {{ movie.year }} | {{ genres[movie.genreId] || 'Жанр' }}</p>
-        <button class="btn-primary" style="width: 100%; margin-top: 10px;">Подробнее</button>
+  <ng-container *ngIf="filteredMovies.length > 0">
+
+    <div class="movie-grid" *ngIf="viewMode === 'cards'">
+      <div class="movie-card" *ngFor="let movie of filteredMovies">
+        <div class="card-image">
+          <span class="price">{{ movie.price | number:'1.0-0' }} ₽</span>
+        </div>
+        <div class="card-content">
+          <h3>{{ movie.title }}</h3>
+          <p class="genre">Год: {{ movie.year }} | {{ genres[movie.genreId] || 'Жанр' }}</p>
+          <div class="card-actions">
+            <button class="btn-primary card-btn">Подробнее</button>
+            <a *ngIf="authService.getCurrentUser()"
+               [routerLink]="['/edit-movie', movie.id]"
+               class="btn-secondary card-btn">
+              Редактировать
+            </a>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
+
+    <div class="table-wrapper" *ngIf="viewMode === 'table'">
+      <table class="movie-table">
+        <thead>
+          <tr>
+            <th (click)="sortBy('title')" class="sortable">
+              Название {{ getSortIcon('title') }}
+            </th>
+            <th (click)="sortBy('year')" class="sortable">
+              Год {{ getSortIcon('year') }}
+            </th>
+            <th (click)="sortBy('genre')" class="sortable">
+              Жанр {{ getSortIcon('genre') }}
+            </th>
+            <th (click)="sortBy('price')" class="sortable">
+              Цена {{ getSortIcon('price') }}
+            </th>
+            <th *ngIf="authService.getCurrentUser()">Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let movie of filteredMovies">
+            <td>{{ movie.title }}</td>
+            <td>{{ movie.year }}</td>
+            <td>{{ genres[movie.genreId] || 'Жанр' }}</td>
+            <td>{{ movie.price | number:'1.0-0' }} ₽</td>
+            <td *ngIf="authService.getCurrentUser()">
+              <a [routerLink]="['/edit-movie', movie.id]" class="table-edit-link">
+                Редактировать
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </ng-container>
 </div>

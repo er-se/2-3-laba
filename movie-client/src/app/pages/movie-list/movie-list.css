@@ -17,9 +17,19 @@
     margin-bottom: 10px;
   }
 
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
 .search-bar {
+  flex: 1;
+  min-width: 220px;
   max-width: 400px;
-  margin: 0 auto 30px auto;
 }
 
   .search-bar input {
@@ -42,6 +52,27 @@
     .search-bar input::placeholder {
       color: #888;
     }
+
+.view-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.toggle-btn {
+  background: transparent;
+  color: var(--text-color);
+  border: 2px solid var(--border-color);
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+  .toggle-btn.active {
+    background: var(--primary-gradient);
+    color: #fff;
+    border-color: transparent;
+  }
 
 .movie-grid {
   display: grid;
@@ -73,7 +104,7 @@
   position: absolute;
   bottom: 10px;
   right: 10px;
-  background: rgba(255, 255, 255, 0.9); /* Полупрозрачный белый */
+  background: rgba(255, 255, 255, 0.9);
   padding: 5px 12px;
   border-radius: 20px;
   font-weight: 700;
@@ -96,6 +127,87 @@
   font-size: 0.9rem;
   margin-bottom: 15px;
 }
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.card-btn {
+  flex: 1;
+  padding: 10px 8px;
+  font-size: 0.85rem;
+  text-align: center;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-color);
+  border: 2px solid var(--border-color);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+  .btn-secondary:hover {
+    border-color: #a78bfa;
+    color: #a78bfa;
+  }
+
+.table-wrapper {
+  overflow-x: auto;
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+}
+
+.movie-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+  .movie-table th,
+  .movie-table td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .movie-table th {
+    background: #1a1726;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+    .movie-table th.sortable {
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.3s;
+    }
+
+      .movie-table th.sortable:hover {
+        color: #a78bfa;
+      }
+
+  .movie-table tbody tr:hover {
+    background: rgba(167, 139, 250, 0.08);
+  }
+
+.table-edit-link {
+  color: #a78bfa;
+  font-weight: 600;
+}
+
+  .table-edit-link:hover {
+    text-decoration: underline;
+  }
 
 .loading, .empty-state {
   text-align: center;

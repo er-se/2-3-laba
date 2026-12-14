@@ -16,11 +16,19 @@ export class MovieService {
     return this.http.get<Movie[]>(this.apiUrl);
   }
 
+  getMovieById(id: number): Observable<Movie> {
+    return this.http.get<Movie>(`${this.apiUrl}/${id}`);
+  }
+
   getGenres(): Observable<Genre[]> {
     return this.http.get<Genre[]>(this.genresUrl);
   }
 
   addMovie(movie: any): Observable<any> {
     return this.http.post(this.apiUrl, movie);
+  }
+
+  updateMovie(id: number, movie: any): Observable<any> {
+    return this.http.put(`${this.apiUrl}/${id}`, movie);
   }
 }
