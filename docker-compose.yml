@@ -1,0 +1,28 @@
+
+services:
+  movieapi:
+    build:
+      context: ./MovieApi
+      dockerfile: Dockerfile
+    container_name: movieapi
+    volumes:
+      - movie-data:/app/data
+      - movie-logs:/app/logs
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+    restart: unless-stopped
+
+  movieclient:
+    build:
+      context: ./movie-client
+      dockerfile: Dockerfile
+    container_name: movieclient
+    ports:
+      - "4200:80"
+    depends_on:
+      - movieapi
+    restart: unless-stopped
+
+volumes:
+  movie-data:
+  movie-logs:
