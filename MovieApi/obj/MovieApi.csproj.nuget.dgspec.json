@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\LENOVO\\source\\repos\\MovieApi\\MovieApi\\MovieApi.csproj": {}
+    "C:\\Users\\LENOVO\\source\\repos\\2-3-laba\\MovieApi\\MovieApi.csproj": {}
   },
   "projects": {
-    "C:\\Users\\LENOVO\\source\\repos\\MovieApi\\MovieApi\\MovieApi.csproj": {
+    "C:\\Users\\LENOVO\\source\\repos\\2-3-laba\\MovieApi\\MovieApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\LENOVO\\source\\repos\\MovieApi\\MovieApi\\MovieApi.csproj",
+        "projectUniqueName": "C:\\Users\\LENOVO\\source\\repos\\2-3-laba\\MovieApi\\MovieApi.csproj",
         "projectName": "MovieApi",
-        "projectPath": "C:\\Users\\LENOVO\\source\\repos\\MovieApi\\MovieApi\\MovieApi.csproj",
+        "projectPath": "C:\\Users\\LENOVO\\source\\repos\\2-3-laba\\MovieApi\\MovieApi.csproj",
         "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\LENOVO\\source\\repos\\MovieApi\\MovieApi\\obj\\",
+        "outputPath": "C:\\Users\\LENOVO\\source\\repos\\2-3-laba\\MovieApi\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

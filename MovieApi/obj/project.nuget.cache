@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "3WNNsBFdOI0=",
+  "dgSpecHash": "Lh6S51cFl6A=",
   "success": true,
-  "projectFilePath": "C:\\Users\\LENOVO\\source\\repos\\MovieApi\\MovieApi\\MovieApi.csproj",
+  "projectFilePath": "C:\\Users\\LENOVO\\source\\repos\\2-3-laba\\MovieApi\\MovieApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\LENOVO\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\LENOVO\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.11\\microsoft.aspnetcore.openapi.10.0.11.nupkg.sha512",
@@ -44,15 +44,5 @@
     "C:\\Users\\LENOVO\\.nuget\\packages\\system.composition.runtime\\9.0.0\\system.composition.runtime.9.0.0.nupkg.sha512",
     "C:\\Users\\LENOVO\\.nuget\\packages\\system.composition.typedparts\\9.0.0\\system.composition.typedparts.9.0.0.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1900",
-      "level": "Warning",
-      "message": "Произошла ошибка при получении данных уязвимости пакета: Не удалось загрузить индекс службы для источника https://api.nuget.org/v3/index.json.\r\n  Произошла ошибка при отправке запроса.\r\n  Базовое соединение закрыто: Непредвиденная ошибка при передаче.\r\n  Аутентификация не пройдена из-за закрытия транспортного потока удаленной стороной.",
-      "projectPath": "C:\\Users\\LENOVO\\source\\repos\\MovieApi\\MovieApi\\MovieApi.csproj",
-      "warningLevel": 1,
-      "filePath": "C:\\Users\\LENOVO\\source\\repos\\MovieApi\\MovieApi\\MovieApi.csproj",
-      "targetGraphs": []
-    }
-  ]
+  "logs": []
 }
